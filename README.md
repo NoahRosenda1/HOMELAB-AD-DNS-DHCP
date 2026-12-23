@@ -30,20 +30,20 @@ I turned off VMware's own DHCP service on VMnet8. With two DHCP servers on one n
 
 **1. Domain controller.** I created a Windows Server VM with a static IP address. Then I installed the Active Directory Domain Services role and promoted the server to a domain controller for a new domain, homelab.internal. DC01 uses itself as its DNS server and forwards internet lookups to 192.168.45.2.
 
-![Active Directory Users and Computers](screenshots/01-ad-overzicht.png)
+![Active Directory Users and Computers](screenshots%Homelab/01_ad_overzicht.png)
 
 **2. DHCP.** I installed the DHCP Server role and authorized it in Active Directory. Then I created a scope from .100 to .200 with three options: the gateway (003), the DNS server (006, which is DC01) and the domain name (015).
 
-![DHCP console with the active scope](screenshots/02-dhcp-scope.png)
+![DHCP console with the active scope](screenshots%Homelab/02_dhcp_scope.png)
 
 **3. Windows 11 client.** I created a second VM, CLIENT01, on the same network. With `ipconfig /all` I checked that it got its settings from DC01. Address, gateway, DHCP server and DNS all came from the right place.
 
-![ipconfig /all on CLIENT01](screenshots/03-ipconfig-client.png)
+![ipconfig /all on CLIENT01](screenshots%Homelab/06_ipconfig_client.png)
 
 **4. Joining the domain.** First I ran `nslookup homelab.internal` to check that the client can find the domain. Then I created a test user (`test.gebruiker`), joined the computer to the domain and restarted it. I could log in as `HOMELAB\test.gebruiker`.
 
-![whoami and logonserver on CLIENT01](screenshots/04-whoami-logonserver.png)
-![CLIENT01 now shows up in Computers on DC01](screenshots/05-client-in-ad.png)
+![whoami and logonserver on CLIENT01](screenshots%Homelab/07_logonserver_whoami.png)
+![CLIENT01 now shows up in Computers on DC01](screenshots%Homelab/08_client_in_ad.png)
 
 ## Checks
 
